@@ -72,7 +72,7 @@ Với **mỗi tuần**, hãy học theo đúng chu trình 4 bước:
   ```
 
 ### Bước 2: Khởi động trình chấm cục bộ
-Mở Terminal / Command Prompt **ngay tại thư mục `dsa-it3011-hub`**, sau đó chạy:
+Mở Terminal / Command Prompt **ngay tại thư mục `DSA_Study`**, sau đó chạy:
 ```bash
 # macOS / Linux
 python3 judge_server.py
@@ -82,7 +82,7 @@ python judge_server.py
 ```
 
 ### Bước 3: Mở trang web và nộp bài
-1. Truy cập trình duyệt: `http://127.0.0.1:8765`
+1. Truy cập trình duyệt
 2. Kiểm tra đèn trạng thái góc trên phải hiển thị màu xanh **`Server OK (C/C++)`**.
 3. Vào tab **Ôn tập Code**, chọn **C++ 17** hoặc **C 11**, viết code và bấm **Chạy thử** hoặc **Nộp bài**.
 4. Giữ Terminal mở trong khi dùng (nhấn `Ctrl + C` để tắt).
