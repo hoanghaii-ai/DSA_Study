@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT3011 DSA Study Hub — Ôn tập Cấu trúc dữ liệu &amp; Giải thuật</title>
+  <link rel="stylesheet" href="styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">DSA Study</div>
+        <p class="brand-subtitle">Cấu trúc dữ liệu &amp; Giải thuật</p>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Chế độ học tập">
+        <button class="nav-tab active" data-tab="overview" role="tab" aria-selected="true">
+          <span class="tab-icon">★</span>
+          <span>Tổng quan</span>
+          <span class="tab-pill" id="nav-overview-badge">0/14</span>
+        </button>
+        <button class="nav-tab" data-tab="quiz" role="tab" aria-selected="false">
+          <span class="tab-icon">☑</span>
+          <span>Ôn tập Trắc nghiệm</span>
+          <span class="tab-pill" id="nav-quiz-badge">0/70</span>
+        </button>
+        <button class="nav-tab" data-tab="code" role="tab" aria-selected="false">
+          <span class="tab-icon">⌨</span>
+          <span>Ôn tập Code</span>
+          <span class="tab-pill" id="nav-code-badge">0/16</span>
+        </button>
+        <button class="nav-tab" data-tab="viz" role="tab" aria-selected="false">
+          <span class="tab-icon">◈</span>
+          <span>Mô phỏng</span>
+          <span class="tab-pill">7 mô hình</span>
+        </button>
+        <button class="nav-tab" data-tab="notes" role="tab" aria-selected="false">
+          <span class="tab-icon">📖</span>
+          <span>Tóm tắt Kiến thức</span>
+          <span class="tab-pill">14 tuần</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="judge-status-pill" id="server-status-pill" title="Trạng thái trình chấm C/C++ cục bộ">
+          <span class="status-dot"></span>
+          <span id="server-status-text">Chưa kết nối Judge</span>
+        </div>
+        <button class="icon-btn" id="theme-toggle" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ==================== TAB 0: OVERVIEW SECTION ==================== -->
+    <section id="tab-overview" class="tab-panel active" aria-labelledby="tab-overview-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="tab-overview-heading">Tổng quan Lộ trình &amp; Kiến thức (Tuần 2 – Tuần 15)</h2>
+          <p class="subtitle">Trình bày <strong>Lý thuyết</strong>, <strong>Cách làm bài toán</strong> và <strong>Giải thích chi tiết</strong> từng tuần. Mọi tiến độ học tập đều được tự động lưu lại khi bạn thoát ra.</p>
+        </div>
+        <div class="stats-row">
+          <div class="stat-chip">
+            <span class="stat-label">Đã học xong</span>
+            <strong id="ov-stat-weeks">0 / 14 tuần</strong>
+          </div>
+          <span class="autosave-pill" id="autosave-pill" title="Tiến độ lưu tự động vào trình duyệt">✓ Đã lưu tự động</span>
+        </div>
+      </div>
+
+      <div class="overview-progress-card card">
+        <div class="ov-progress-head">
+          <strong>Tiến độ tổng thể khóa học IT3011</strong>
+          <span id="ov-progress-summary" class="muted">0% hoàn thành</span>
+        </div>
+        <div class="ov-progress-bar">
+          <div class="ov-progress-fill" id="ov-progress-fill" style="width:0%"></div>
+        </div>
+        <div class="ov-metrics-grid">
+          <div class="ov-metric">
+            <span class="muted">Tuần lý thuyết đã đọc</span>
+            <strong id="ov-m-weeks">0 / 14</strong>
+          </div>
+          <div class="ov-metric">
+            <span class="muted">Câu trắc nghiệm đã đúng</span>
+            <strong id="ov-m-quiz">0 / 70</strong>
+          </div>
+          <div class="ov-metric">
+            <span class="muted">Bài code C/C++ đã AC</span>
+            <strong id="ov-m-code">0 / 16</strong>
+          </div>
+        </div>
+      </div>
+
+      <div id="overview-weeks-container" class="overview-weeks-container"></div>
+    </section>
+
+    <!-- ==================== TAB 1: QUIZ SECTION ==================== -->
+    <section id="tab-quiz" class="tab-panel" aria-labelledby="tab-quiz-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="tab-quiz-heading">Ôn tập Trắc nghiệm IT3011</h2>
+          <p class="subtitle">Hỗ trợ cả <strong>Một đáp án</strong> (Single Choice) và <strong>Nhiều đáp án</strong> (Multiple Choice) bám sát từng slide Tuần 2–15.</p>
+        </div>
+        <div class="stats-row">
+          <div class="stat-chip">
+            <span class="stat-label">Đã đúng</span>
+            <strong id="quiz-stat-correct">0</strong>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-label">Đã làm</span>
+            <strong id="quiz-stat-attempted">0 / 70</strong>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="quiz-reset-progress" title="Xóa lịch sử làm trắc nghiệm">Đặt lại tiến độ</button>
+        </div>
+      </div>
+
+      <div class="quiz-controls card">
+        <div class="control-group">
+          <label for="quiz-week-filter">Chủ đề / Tuần</label>
+          <select id="quiz-week-filter">
+            <option value="all">Tất cả (Tuần 2 – Tuần 15)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="quiz-type-filter">Loại câu hỏi</label>
+          <select id="quiz-type-filter">
+            <option value="all">Tất cả (Một &amp; Nhiều)</option>
+            <option value="single">Chỉ câu Một đáp án</option>
+            <option value="multiple">Chỉ câu Nhiều đáp án</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="quiz-status-filter">Trạng thái</label>
+          <select id="quiz-status-filter">
+            <option value="all">Tất cả câu hỏi</option>
+            <option value="unanswered">Chưa làm</option>
+            <option value="wrong">Làm sai (Cần ôn lại)</option>
+            <option value="correct">Đã làm đúng</option>
+          </select>
+        </div>
+        <div class="control-group mode-switch-wrap">
+          <label>Chế độ</label>
+          <div class="segmented" role="group" aria-label="Chế độ làm trắc nghiệm">
+            <button class="seg-btn active" id="mode-practice-btn" data-qmode="practice">Luyện tập</button>
+            <button class="seg-btn" id="mode-exam-btn" data-qmode="exam">Thi thử</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Week 2-15 Topic Directory Strip -->
+      <div id="quiz-week-chips" class="week-chips-bar card" aria-label="Danh sách chủ đề Tuần 2 đến Tuần 15"></div>
+
+      <!-- Practice Mode Container -->
+      <div id="quiz-practice-view">
+        <div class="quiz-toolbar">
+          <span class="muted" id="quiz-filter-count">Hiển thị 70 câu hỏi</span>
+          <div class="toolbar-actions">
+            <button class="btn btn-outline btn-sm" id="quiz-shuffle-btn">Xáo trộn thứ tự</button>
+            <button class="btn btn-outline btn-sm" id="quiz-check-all-visible">Chấm tất cả đang hiển thị</button>
+          </div>
+        </div>
+        <div id="quiz-list" class="quiz-list"></div>
+      </div>
+
+      <!-- Exam Mode Container -->
+      <div id="quiz-exam-view" class="hidden">
+        <div id="exam-setup-card" class="card exam-setup">
+          <h3>Cấu hình bài Thi thử</h3>
+          <p class="muted">Đề thi được lấy ngẫu nhiên từ bộ lọc hiện tại (kết hợp cả câu một đáp án và nhiều đáp án). Không hiện đáp án cho đến khi bạn nhấn <strong>Nộp bài</strong>.</p>
+          <div class="exam-setup-grid">
+            <div class="control-group">
+              <label for="exam-count-select">Số lượng câu hỏi</label>
+              <select id="exam-count-select">
+                <option value="10">10 câu (Nhanh)</option>
+                <option value="20" selected>20 câu (Chuẩn giữa kỳ)</option>
+                <option value="35">35 câu (Tổng hợp)</option>
+                <option value="all">Tất cả theo bộ lọc</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="exam-time-select">Thời gian làm bài</label>
+              <select id="exam-time-select">
+                <option value="600">10 phút</option>
+                <option value="1200" selected>20 phút</option>
+                <option value="2400">40 phút</option>
+                <option value="0">Không giới hạn</option>
+              </select>
+            </div>
+          </div>
+          <div class="exam-setup-actions">
+            <button class="btn btn-primary" id="start-exam-btn">Bắt đầu làm bài thi</button>
+          </div>
+        </div>
+
+        <div id="exam-active-area" class="hidden">
+          <div class="exam-sticky-bar card">
+            <div class="exam-meta">
+              <span id="exam-progress-text">Đã chọn: 0 / 20</span>
+              <span class="exam-timer" id="exam-timer-display">⏱ 20:00</span>
+            </div>
+            <div class="exam-actions">
+              <button class="btn btn-ghost btn-sm" id="exam-quit-btn">Thoát</button>
+              <button class="btn btn-primary btn-sm" id="exam-submit-btn">Nộp bài &amp; Chấm điểm</button>
+            </div>
+          </div>
+
+          <div class="exam-layout">
+            <div id="exam-question-host" class="exam-question-host"></div>
+            <aside class="exam-sidebar card">
+              <h4>Danh sách câu hỏi</h4>
+              <div id="exam-nav-grid" class="exam-nav-grid"></div>
+              <div class="exam-legend">
+                <span><i class="dot-sm dot-answered"></i> Đã chọn</span>
+                <span><i class="dot-sm dot-flagged"></i> Đánh dấu</span>
+                <span><i class="dot-sm dot-empty"></i> Chưa làm</span>
+              </div>
+            </aside>
+          </div>
+
+          <div id="exam-result-summary" class="hidden card exam-result-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CODE PRACTICE SECTION ==================== -->
+    <section id="tab-code" class="tab-panel" aria-labelledby="tab-code-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="tab-code-heading">Ôn tập Code &amp; Chấm bài Tự động</h2>
+          <p class="subtitle">Thực hành 16 bài thuật toán cốt lõi IT3011. Bấm <strong>Chạy thử</strong> để kiểm tra test mẫu hoặc <strong>Nộp bài</strong> để chấm toàn bộ test (kể cả test ẩn).</p>
+        </div>
+        <div class="stats-row">
+          <div class="stat-chip">
+            <span class="stat-label">Đã AC</span>
+            <strong id="code-stat-solved">0 / 16</strong>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="code-guide-btn">Hướng dẫn chấm C / C++</button>
+        </div>
+      </div>
+
+      <div class="code-workspace">
+        <!-- Left Sidebar: Problem List -->
+        <aside class="problem-sidebar card">
+          <div class="sidebar-head">
+            <h3>Danh sách 16 bài tập</h3>
+            <select id="problem-week-filter" aria-label="Lọc bài tập theo tuần">
+              <option value="all">Tất cả tuần</option>
+            </select>
+          </div>
+          <div id="problem-list" class="problem-list"></div>
+        </aside>
+
+        <!-- Center + Right Split: Problem Description + Editor & Verdict -->
+        <div class="problem-main">
+          <div class="problem-detail card" id="problem-detail-pane">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="editor-panel card">
+            <div class="editor-toolbar">
+              <div class="editor-lang-group">
+                <label for="code-lang-select">Ngôn ngữ:</label>
+                <select id="code-lang-select">
+                  <option value="cpp" selected>C++ 17 (gcc / g++)</option>
+                  <option value="c">C 11 (gcc)</option>
+                </select>
+              </div>
+              <div class="editor-btn-group">
+                <button class="btn btn-ghost btn-sm" id="code-reset-btn" title="Khôi phục code khung ban đầu">Reset code mẫu</button>
+                <button class="btn btn-ghost btn-sm" id="code-solution-btn" title="Xem lời giải tham khảo">Xem lời giải</button>
+                <button class="btn btn-outline btn-sm" id="code-run-sample-btn">▶ Chạy thử (Sample)</button>
+                <button class="btn btn-primary btn-sm" id="code-submit-btn">✓ Nộp bài (Chấm tất cả)</button>
+              </div>
+            </div>
+
+            <div id="lang-server-warning" class="inline-alert hidden"></div>
+
+            <div class="editor-wrap">
+              <textarea id="code-editor" class="code-editor" spellcheck="false" aria-label="Trình soạn thảo mã nguồn"></textarea>
+            </div>
+
+            <div class="custom-input-toggle">
+              <label>
+                <input type="checkbox" id="use-custom-input-cb" />
+                Chạy với Input tự nhập (Custom Test)
+              </label>
+              <div id="custom-input-box" class="custom-input-box hidden">
+                <textarea id="custom-input-text" rows="3" placeholder="Nhập dữ liệu stdin tùy chỉnh để chạy thử..."></textarea>
+                <button class="btn btn-outline btn-sm" id="run-custom-btn">Chạy Input này</button>
+              </div>
+            </div>
+
+            <div id="judge-output-panel" class="judge-output hidden">
+              <!-- Verdict and per-test results rendered here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ALGORITHM VISUALIZER ==================== -->
+    <section id="tab-viz" class="tab-panel" aria-labelledby="tab-viz-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="tab-viz-heading">Mô phỏng Thuật toán trực quan</h2>
+          <p class="subtitle">Quan sát từng bước hoạt động của các cấu trúc dữ liệu và thuật toán trọng tâm IT3011 (Sắp xếp, Tìm kiếm, Tháp Hà Nội, Stack/Queue/DSLK, BST, Bảng băm, BFS/DFS).</p>
+        </div>
+      </div>
+
+      <div class="viz-selector card" role="tablist" aria-label="Chọn mô hình thuật toán">
+        <button class="viz-pill active" data-viz="sorting">1. Sắp xếp (Tuần 10)</button>
+        <button class="viz-pill" data-viz="searching">2. Tìm kiếm (Tuần 11)</button>
+        <button class="viz-pill" data-viz="hanoi">3. Tháp Hà Nội (Tuần 2)</button>
+        <button class="viz-pill" data-viz="linear">4. Stack / Queue / DSLK (Tuần 7–8)</button>
+        <button class="viz-pill" data-viz="bst">5. Cây BST (Tuần 11)</button>
+        <button class="viz-pill" data-viz="hashing">6. Bảng băm (Tuần 13)</button>
+        <button class="viz-pill" data-viz="graph">7. Đồ thị BFS / DFS (Tuần 14)</button>
+      </div>
+
+      <div id="viz-stage" class="viz-stage card">
+        <!-- Rendered dynamically by js/visualizer.js -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: STUDY NOTES SECTION ==================== -->
+    <section id="tab-notes" class="tab-panel" aria-labelledby="tab-notes-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="tab-notes-heading">Sổ tay Tóm tắt Bài giảng IT3011 (Tuần 2 – Tuần 15)</h2>
+          <p class="subtitle">Tổng hợp định nghĩa, công thức truy hồi, độ phức tạp và các lưu ý quan trọng từ 14 file PDF bài giảng.</p>
+        </div>
+      </div>
+
+      <div class="notes-layout">
+        <aside class="notes-sidebar card">
+          <input type="search" id="notes-search" class="notes-search" placeholder="Tìm nhanh: Dijkstra, RB-Tree, Heap..." />
+          <div id="notes-week-list" class="notes-week-list"></div>
+        </aside>
+        <article id="notes-content" class="notes-content card"></article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal for C/C++ Local Judge Guide & Reference Solution -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">Thông tin</h3>
+        <button class="icon-btn" id="modal-close-btn" aria-label="Đóng">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/data-notes.js?v=6"></script>
+  <script src="js/data-overview.js?v=6"></script>
+  <script src="js/data-quizzes.js?v=6"></script>
+  <script src="js/data-problems.js?v=6"></script>
+  <script src="js/judge.js?v=6"></script>
+  <script src="js/visualizer.js?v=6"></script>
+  <script src="js/app.js?v=6"></script>
+</body>
+</html>
